@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="classic-dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Record Manager Dashboard 📝</title>
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="glow-backdrop"></div>
+    
+    <div class="container">
+        <!-- Main Navigation Header -->
+        <header>
+            <div class="brand">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h1>Record Manager</h1>
+                    <p>Web Registry & Database Control</p>
+                </div>
+            </div>
+            
+            <!-- Menu Bar (Simulating the Tkinter Menu) -->
+            <nav class="menu-bar">
+                <div class="menu-item">
+                    <button class="menu-trigger">File</button>
+                    <div class="menu-dropdown">
+                        <button id="menu-new">New Form</button>
+                        <button id="menu-save">Save Local</button>
+                        <div class="menu-divider"></div>
+                        <button id="menu-exit">Exit App</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <button class="menu-trigger">View</button>
+                    <div class="menu-dropdown">
+                        <span class="dropdown-header">Set Theme Color</span>
+                        <button class="theme-option active" data-theme="classic-dark">Classic Dark</button>
+                        <button class="theme-option" data-theme="emerald-forest">Emerald Forest</button>
+                        <button class="theme-option" data-theme="cyberpunk-neon">Cyberpunk Neon</button>
+                        <button class="theme-option" data-theme="golden-solarized">Golden Solarized</button>
+                        <button class="theme-option" data-theme="velvet-royal">Velvet Royal</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <button class="menu-trigger">More</button>
+                    <div class="menu-dropdown">
+                        <button id="menu-help">Help</button>
+                        <button id="menu-feedback">Feedback</button>
+                        <button id="menu-update">Check Update</button>
+                        <button id="menu-readme">See ReadMe</button>
+                        <button id="menu-rate">Rate Application</button>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Main Workspace Grid -->
+        <main class="dashboard-grid">
+            <!-- Left Column: Registration Form -->
+            <section class="card form-panel">
+                <div class="card-header">
+                    <h2>Register New Record</h2>
+                    <p>Kindly fill in the following details</p>
+                </div>
+                
+                <form id="record-form" novalidate>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="first_name">First Name</label>
+                            <input type="text" id="first_name" name="first_name" placeholder="John" required>
+                            <div class="error-msg" id="first-name-error"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="surname">Surname</label>
+                            <input type="text" id="surname" name="surname" placeholder="Doe">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="password" name="password" placeholder="••••••••" required>
+                            <button type="button" id="toggle-password" class="toggle-password-btn" aria-label="Toggle Password Visibility">
+                                <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="password-strength-bar">
+                            <div id="strength-fill" class="strength-fill"></div>
+                        </div>
+                        <span id="strength-text" class="strength-text">Password Strength</span>
+                        <div class="error-msg" id="password-error"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">E-mail Address</label>
+                        <input type="email" id="email" name="email" placeholder="john.doe@example.com" required>
+                        <div class="error-msg" id="email-error"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="9854646323" required>
+                        <div class="error-msg" id="phone-error"></div>
+                    </div>
+
+                    <div class="form-checkbox">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="agreement" name="agreement" value="1">
+                            <span class="checkmark"></span>
+                            Have you read our agreement?
+                        </label>
+                        <div class="error-msg" id="agreement-error"></div>
+                    </div>
+
+                    <button type="submit" class="btn btn-submit">Submit Record</button>
+                </form>
+            </section>
+
+            <!-- Right Column: Database Records Viewer -->
+            <section class="card data-panel">
+                <div class="card-header flex-header">
+                    <div>
+                        <h2>Database Registry</h2>
+                        <p>Currently stored records in database</p>
+                    </div>
+                    <div class="search-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input type="text" id="search-input" placeholder="Search records...">
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table id="records-table">
+                        <thead>
+                            <tr>
+                                <th>Name / Username</th>
+                                <th>E-mail Address</th>
+                                <th>Phone Number</th>
+                                <th>Agreement</th>
+                                <th style="width: 80px; text-align: center;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="records-body">
+                            <!-- Injected dynamically -->
+                            <tr>
+                                <td colspan="5" class="loading-state">
+                                    <div class="spinner"></div>
+                                    <span>Loading records from database...</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+
+    <!-- Common Modal Box -->
+    <div id="app-modal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-card-header">
+                <h3 id="modal-title">Modal Title</h3>
+                <button class="modal-close" id="modal-close-btn">&times;</button>
+            </div>
+            <div class="modal-card-body" id="modal-body">
+                Modal content goes here.
+            </div>
+            <div class="modal-card-footer" id="modal-footer">
+                <button class="btn btn-secondary" id="modal-ok-btn">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feedback Modal Dialog (Yes/No dialog mimicking Tkinter) -->
+    <div id="feedback-modal" class="modal-overlay">
+        <div class="modal-card mini-dialog">
+            <div class="modal-card-header">
+                <h3>Experience Feedback</h3>
+            </div>
+            <div class="modal-card-body">
+                <p>Was your experience good?</p>
+            </div>
+            <div class="modal-card-footer">
+                <button class="btn btn-danger" id="feedback-no">No</button>
+                <button class="btn btn-primary" id="feedback-yes">Yes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Update Dialog (Retry/Cancel dialog mimicking Tkinter) -->
+    <div id="update-modal" class="modal-overlay">
+        <div class="modal-card mini-dialog">
+            <div class="modal-card-header">
+                <h3>System Update</h3>
+            </div>
+            <div class="modal-card-body">
+                <p>Server is busy, so update is not available.</p>
+            </div>
+            <div class="modal-card-footer">
+                <button class="btn btn-secondary" id="update-cancel">Cancel</button>
+                <button class="btn btn-primary" id="update-retry">Retry</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Humorous Exit Flow Modals -->
+    <div id="exit-modal-1" class="modal-overlay">
+        <div class="modal-card mini-dialog">
+            <div class="modal-card-header"><h3>Exit application?</h3></div>
+            <div class="modal-card-body"><p>Are you sure sir?</p></div>
+            <div class="modal-card-footer">
+                <button class="btn btn-secondary exit-no">No</button>
+                <button class="btn btn-danger" id="exit-yes-1">Yes</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="exit-modal-2" class="modal-overlay">
+        <div class="modal-card mini-dialog">
+            <div class="modal-card-header"><h3>Again!</h3></div>
+            <div class="modal-card-body"><p>Think again sir!</p></div>
+            <div class="modal-card-footer">
+                <button class="btn btn-secondary exit-no">Cancel</button>
+                <button class="btn btn-primary" id="exit-yes-2">Yes, I'm sure</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="exit-modal-3" class="modal-overlay">
+        <div class="modal-card mini-dialog">
+            <div class="modal-card-header"><h3>Again!</h3></div>
+            <div class="modal-card-body"><p>Please, think again sir!</p></div>
+            <div class="modal-card-footer">
+                <button class="btn btn-secondary exit-no">Wait, stop</button>
+                <button class="btn btn-primary" id="exit-yes-3">Yes, positive</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="exit-modal-4" class="modal-overlay">
+        <div class="modal-card mini-dialog">
+            <div class="modal-card-header"><h3>Again!</h3></div>
+            <div class="modal-card-body"><p>No, think again and again sir!!!!</p></div>
+            <div class="modal-card-footer">
+                <button class="btn btn-secondary exit-no">Okay, fine</button>
+                <button class="btn btn-primary" id="exit-yes-4">Yes, exit now!</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="exit-modal-5" class="modal-overlay">
+        <div class="modal-card mini-dialog">
+            <div class="modal-card-header"><h3>Finally</h3></div>
+            <div class="modal-card-body"><p>Ok OK, you win!</p></div>
+            <div class="modal-card-footer">
+                <button class="btn btn-primary" id="exit-yes-5">Thanks!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rating Modal Dialog -->
+    <div id="rate-modal" class="modal-overlay">
+        <div class="modal-card mini-dialog">
+            <div class="modal-card-header">
+                <h3>Please rate us!</h3>
+                <button class="modal-close" id="rate-close-btn">&times;</button>
+            </div>
+            <div class="modal-card-body" style="text-align: center;">
+                <p style="margin-bottom: 20px;">Use the slider below to submit your rating (0 - 50):</p>
+                <div class="slider-container">
+                    <input type="range" id="rate-slider" min="0" max="50" value="25" class="range-slider">
+                    <div class="slider-value" id="slider-value-display">25</div>
+                </div>
+            </div>
+            <div class="modal-card-footer">
+                <button class="btn btn-secondary" id="rate-cancel-btn">Cancel</button>
+                <button class="btn btn-submit-rating" id="rate-submit-btn">Submit Rating</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Action Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
