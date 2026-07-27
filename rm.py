@@ -11,7 +11,6 @@ root.maxsize(900,500)
 root.title("Record Manager")
 
 
-#creating functions
 
 def submit():
     with open("record.txt", "a") as f:
@@ -61,33 +60,7 @@ def readme():
     tmsg.showinfo("ReadMe", "You can see the record in records.txt file in same directory of this application.")
 
 
-# def size():
-#     size = Tk()
-#     size.geometry("400x300")
-#     size.title("Set your wizard size")
-    
-#     def sized():
-#         width = widthValue.get()
-#         height = heightValue.get()
-        
-#         root.geometry(f"{width}x{height}")
-        
-#         tmsg.showinfo("Size set", "Size is successfully set, according to your choice!")
-#         root.destroy()
-    
-#     a = Label(size, text="width")
-#     b = Label(size, text="height")
-    
-#     a.grid(row=2, column=3)
-#     b.grid(row=3, column=3)
-    
-#     widthValue = StringVar()
-#     heightValue = StringVar()
-    
-#     Entry(size, textvariable=widthValue).grid(row=2, column=4)
-#     Entry(size, textvariable=heightValue).grid(row=3, column=4)
-    
-#     Button(size, text="Set Size", command=sized).grid(row=4, column=4)
+
 
 def color():
     pass
@@ -115,7 +88,6 @@ def happy():
     b0.pack()
 
 
-#labelling the main components
 Label (root, text="Kindly fill the following details:-", font="lucida 20 bold", pady=30, bg="yellow" ).grid(row=0, column=4)
 
 Label(root, text="First name\t \t -", font="lucida 15 bold", padx=10).grid(row=1, column=3)
@@ -125,7 +97,6 @@ Label(root, text="E-mail address\t \t -", font="lucida 15 bold", padx=10).grid(r
 Label(root, text="Phone number\t \t -", font="lucida 15 bold", padx=10).grid(row=5, column=3)
 
 
-#creating some variable values
 
 nameValue = StringVar()
 surnameValue = StringVar()
@@ -134,12 +105,10 @@ emailValue = StringVar()
 phoneValue = StringVar()
 agreementValue = IntVar()
 
-#checkbutton
 
 agreement = Checkbutton(text="Have you read our agreement?", variable=agreementValue)
 agreement.grid(row=6, column=4)
 
-#creating entry widgets
 
 Entry(root, textvariable=nameValue).grid(row=1, column=4)
 Entry(root, textvariable=surnameValue).grid(row=2, column=4)
@@ -149,11 +118,9 @@ Entry(root, textvariable=phoneValue).grid(row=5, column=4)
 
 
 
-#creating buttons for submission data
 
 Button(root, text="Submit", command=submit).grid(row=7, column=4)
 
-#creating menu
 
 mainmenu = Menu(root)
 m1 = Menu(mainmenu, tearoff=0)
