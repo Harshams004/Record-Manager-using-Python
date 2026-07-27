@@ -1,0 +1,15 @@
+# Records and user data
+record.txt
+rate.txt
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+ENV/
+.env
+.venv
